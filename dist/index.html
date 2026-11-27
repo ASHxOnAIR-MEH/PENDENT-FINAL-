@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe5">
+<title>Ambient Memory</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<header class="bar"><a href="#pendant" class="brand"><img src="./icon.svg" alt=""> Ambient Memory</a><button id="settings" class="plain">Gemini settings</button></header>
+<main>
+  <section id="pendant">
+    <div class="hero">
+      <div class="intro">
+        <p class="eyebrow">AMBIENT MEMORY PENDANT</p>
+        <h1>Hold on to<br>what matters.</h1>
+        <p>Record on your pendant. Keep the audio on your phone. Turn a conversation into notes when you’re ready.</p>
+        <button id="connect">Connect pendant</button>
+        <button class="secondary import">Import WAV</button>
+      </div>
+      <div class="portrait" role="img" aria-label="Ornament-style oval pendant with a floral microphone grille"><div class="cord"></div><div class="jewel"><div class="rim"><span>✿</span></div></div></div>
+    </div>
+    <section class="panel steps" id="guide" hidden>
+      <h2>Connect your pendant</h2>
+      <ol><li>Power on the pendant and join <strong>AmbientPendant-WiFi</strong> in your phone’s Wi-Fi settings. The prototype password is <strong>pendant123</strong>. Stay connected if it says “No internet”.</li><li>Open the pendant controls. Start recording there and press the physical stop switch to save it.</li><li>Download the WAV from the pendant, then import it here. Rejoin the internet for Gemini.</li></ol>
+      <a class="button" href="http://192.168.4.1/" target="_blank" rel="noopener">Open pendant controls</a>
+    </section>
+  </section>
+  <section id="recordings" hidden>
+    <div class="library-head"><h1>Recordings</h1><button class="import">Import WAV</button></div>
+    <p id="library-status" role="status"></p>
+    <div class="library"><ul id="files"></ul><article id="detail" class="panel">Choose a recording to play or analyze.</article></div>
+  </section>
+</main>
+<nav aria-label="Main navigation"><a href="#pendant">Pendant</a><a href="#recordings">Recordings</a></nav>
+<input id="upload" type="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+<dialog id="setup"><form method="dialog"><h2>Gemini settings</h2><p>Your key stays in memory until you close or reload this app. It is visible to the browser during use.</p><label>Gemini API key<input id="key" type="password" autocomplete="off" spellcheck="false"></label><label>Model ID<input id="model" value="gemini-4-hydrogen" spellcheck="false"></label><div class="actions"><button value="cancel" class="secondary">Cancel</button><button value="save">Save for this session</button></div></form></dialog>
+<script type="module" src="./app.js"></script>
+</html>
